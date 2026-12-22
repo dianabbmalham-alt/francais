@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ma Bohème de Rimbaud · découverte</title>
+<!-- COLLEZ L'ADRESSE /exec ENTRE LES GUILLEMETS DE LA LIGNE SUIVANTE -->
+<script>window.SYNC_URL="https://script.google.com/macros/s/AKfycbwTfqWRnHJYy5X8XVBd6Gi043zo1u1oshWC7yfW9vr2pYAKwn75tJwCmkd6cJSA4LMC/exec";</script>
 <style>
 /* VOICE young and lively, yet with the polish of a prestigious school: confident, warm, encouraging
    IDEA a detective's investigation file in Champville colours: three missions to solve, badges to earn, a final report
@@ -188,6 +190,7 @@ select:focus{outline:3px solid var(--gold);outline-offset:2px}
 .mini{margin:0 0 10px;padding:10px 12px;border-radius:14px;background:var(--soft);border:2px dashed var(--c);font-size:15px}
 .mini a{color:var(--purple);font-weight:700}
 .sent small{display:block;color:var(--muted);font-size:14px}
+#nomManque[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -210,6 +213,7 @@ select:focus{outline:3px solid var(--gold);outline-offset:2px}
         <div><label for="nom">Nom et prénom</label><input type="text" id="nom" autocomplete="name"></div>
         <div><label for="classe">Classe</label><input type="text" id="classe" placeholder="2as …"></div>
       </div>
+      <p id="syncMsg" aria-live="polite" style="margin:10px 0 0;font-size:15px;color:#d8def5"></p>
     </div>
     <div class="cardzone">
       <div class="pcard" aria-label="Ma carte d’enquêteur">
@@ -229,7 +233,7 @@ select:focus{outline:3px solid var(--gold);outline-offset:2px}
       <div><b>Bloqué ?</b>Un coup de pouce t’attend à chaque étape.</div>
   </div></div>
 </header>
-<div class="prog" aria-live="polite"><div class="wrap"><div class="bar"><i id="barFill"></i></div><span class="pc" id="progTxt"></span><span class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f6c21c" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span id="starN">0</span></span></div></div>
+<div class="prog" aria-live="polite"><div class="wrap"><div class="bar"><i id="barFill"></i></div><span class="pc" id="progTxt"></span><span class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f6c21c" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span id="starN">0</span></span></div><div class="wrap" id="nomManque" hidden style="padding-block:0 10px;font-weight:700"><span>Écris ton nom et ta classe en haut de la page : sans ton nom, ton travail n’est pas transmis à ta professeure.</span></div></div>
 <main class="wrap">
   <details class="poem" open>
     <summary>Le poème : lis-le deux fois, à voix basse puis à voix haute</summary>
@@ -400,7 +404,7 @@ function renderAll(){
 function check(s){
   const x=S(s.id);x.tries++;x.checked=true;let ok=0,miss=0;
   s.items.forEach((it,i)=>{const v=x.sel[i];if(v===undefined||(Array.isArray(v)&&!v.length))miss++;else if(itemOk(it,v))ok++});
-  if(x.tries===1)x.first=ok;x.right=ok;
+  if(x.tries===1){x.first=ok;x.bad=s.items.map((it,i)=>itemOk(it,x.sel[i])?-1:i).filter(i=>i>=0)}x.right=ok;
   const wasPart=partDone(s.part);
   if(ok===s.items.length){x.done=true;x.msg=s.retiens?'Bravo ! Lis bien le « Je retiens » ci-dessous : il te servira en classe.':(x.tries===1?'Parfait, du premier coup !':'Tout est juste !')}
   else x.msg=`${ok} réponse${ok>1?'s':''} juste${ok>1?'s':''} sur ${s.items.length}.${miss?' Tu n’as pas tout complété.':''} Corrige ce qui est en rouge (et vérifie qu’il ne manque pas de mots) puis vérifie encore.`;
@@ -453,16 +457,46 @@ document.addEventListener('click',e=>{
   else if(b.dataset.hint){const s=ALL.find(z=>z.id===b.dataset.hint),x=S(s.id);if(x.hints<2){x.hints++;save();document.getElementById(s.id).innerHTML=stepHTML(s);update()}}
   else if(b.dataset.open){const s=ALL.find(z=>z.id===b.dataset.open),x=S(s.id);x.open=!x.open;save();document.getElementById(s.id).innerHTML=stepHTML(s)}
   else if(b.dataset.show)showCorr(ALL.find(z=>z.id===b.dataset.show));
-  else if(b.id==='reset'){if(b.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{b.dataset.sure=1;b.textContent='Clique encore pour tout effacer';setTimeout(()=>{delete b.dataset.sure;b.textContent='Recommencer à zéro'},4000)}}
+  else if(b.id==='reset'){if(b.dataset.sure){left=true;try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{b.dataset.sure=1;b.textContent='Clique encore pour tout effacer';setTimeout(()=>{delete b.dataset.sure;b.textContent='Recommencer à zéro'},4000)}}
   else if(b.id==='copy'){update();const ta=document.getElementById('bilanTxt'),msg=document.getElementById('copyMsg');
     const fb=()=>{ta.removeAttribute('readonly');ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(e){}let done=false;try{done=document.execCommand('copy')}catch(e){}ta.setAttribute('readonly','');msg.textContent=done?'Rapport copié ! Colle-le dans ton devoir Teams.':'Le rapport est sélectionné : fais Ctrl + C (ordinateur) ou un appui long puis « Copier » (téléphone).'};
     try{navigator.clipboard.writeText(ta.value).then(()=>{msg.textContent='Rapport copié ! Colle-le dans ton devoir Teams.'},fb)}catch(err){fb()}}
 });
+let left=false;
 const FIELDS=['nom','classe','sourire','maq'];
 const onField=e=>{const t=e.target;if(FIELDS.includes(t.id)){st._f=st._f||{};st._f[t.id]=t.value;save();update()}};
 document.addEventListener('input',onField);document.addEventListener('change',onField);
 if(st._f)FIELDS.forEach(id=>{if(st._f[id])document.getElementById(id).value=st._f[id]});
 renderAll();
+/* envoi des résultats vers la feuille Google */
+function paquet(){
+  let score=0,premier=0,aides=0,corrections=0;
+  const etapes=ALL.map(s=>{const x=S(s.id);if(!x.shown)score+=x.right||0;premier+=x.first||0;aides+=x.hints;if(x.shown)corrections++;return {f:x.done?1:0,v:x.shown?1:0,t:x.tries,h:x.hints,e:x.bad||[]}});
+  if(!st._id){st._id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);save()}
+  return JSON.stringify({action:'enregistrer',id:st._id,nom:g('nom'),classe:g('classe'),score,premier,aides,corrections,sourire:g('sourire'),question:g('maq'),etapes});
+}
+const say=t=>{document.getElementById('syncMsg').textContent=t};
+let sending=false,soon=0;
+async function sync(){
+  if(!window.SYNC_URL||left)return;
+  const nom=g('nom');document.getElementById('nomManque').hidden=!!nom||!ALL.some(s=>S(s.id).tries);
+  if(!nom||sending)return;
+  const p=paquet();if(p===st._sent)return;
+  sending=true;
+  try{
+    const r=await fetch(window.SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:p}),d=await r.json();
+    if(!d.ok)throw 0;
+    if(!left){st._sent=p;save();say('Résultats transmis à ta professeure à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.')}
+  }catch(e){say('Envoi impossible pour l’instant. Ton travail est gardé sur cet appareil et sera renvoyé.')}
+  sending=false;
+}
+const bientot=()=>{clearTimeout(soon);soon=setTimeout(sync,4000)};
+if(window.SYNC_URL){
+  say('Ton nom, ta classe et tes résultats sont transmis à ta professeure.');
+  document.addEventListener('click',bientot);document.addEventListener('input',bientot);
+  addEventListener('online',bientot);setInterval(sync,45000);bientot();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden||left||!g('nom'))return;const p=paquet();if(p!==st._sent&&navigator.sendBeacon)navigator.sendBeacon(window.SYNC_URL,p)});
+}
 }
 </script>
 </body>

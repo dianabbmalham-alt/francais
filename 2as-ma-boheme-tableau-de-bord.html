@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tableau de bord · Ma Bohème · 2as</title>
+<!-- COLLEZ L'ADRESSE /exec ENTRE LES GUILLEMETS DE LA LIGNE SUIVANTE -->
+<script>window.SYNC_URL="https://script.google.com/macros/s/AKfycbwTfqWRnHJYy5X8XVBd6Gi043zo1u1oshWC7yfW9vr2pYAKwn75tJwCmkd6cJSA4LMC/exec";</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font:17px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.w{max-width:1240px;margin:0 auto;padding:22px max(16px,3vw) 60px}
+h1{font-size:30px;line-height:1.15;margin:0}
+h2{font-size:22px;margin:38px 0 4px}
+.sub,.note{color:#555;margin:4px 0 0}
+.note{font-size:15px}
+[hidden]{display:none!important}
+input,select,button{font:inherit;color:#111;background:#fff;border:1.5px solid #777;border-radius:8px;padding:9px 12px;min-height:44px}
+button{font-weight:700;cursor:pointer}
+button.main{background:#111;color:#fff;border-color:#111}
+:focus-visible{outline:3px solid #111;outline-offset:2px}
+label{font-weight:700;display:block;margin:14px 0 4px}
+#login{max-width:460px;margin:9vh auto 0}
+#login input{width:100%}
+#login button{width:100%;margin-top:18px}
+.err{font-weight:700;margin-top:14px;border-left:5px solid #111;padding:4px 12px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 44px;margin:22px 0 6px}
+.sum b{display:block;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sum span{color:#555}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px;align-items:center}
+.tools input{flex:1 1 200px;max-width:300px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid #ccc}
+thead th{font-size:14px;line-height:1.2;border-bottom:2px solid #111;vertical-align:bottom}
+thead tr:first-child th{border-bottom:0}
+.l{text-align:left}
+#grid td:first-child,#grid thead tr:last-child th:first-child{position:sticky;left:0;background:#fff}
+#grid td:first-child{min-width:170px}
+#grid td:first-child small{display:block;color:#555;font-size:14px}
+.m{border-left:2px solid #111}
+.nm{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.nm:focus-visible{outline:3px solid #111}
+.off td{color:#666}.off b{font-weight:400}
+.c{font-style:normal;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:7px;font-weight:700;font-size:15px}
+.c1{background:#111;color:#fff}.c2{background:#d4d4d4}.c3{border:2px solid #111}.c4{border:2px dashed #777}.c0{color:#767676}
+.leg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;margin:12px 0}
+.leg span{display:inline-flex;align-items:center;gap:7px}
+.leg .c{width:26px;height:26px;font-size:13px}
+.det td{text-align:left!important;background:#f3f3f3!important;padding:12px 16px;position:static!important}
+.det p{margin:4px 0;max-width:75ch}
+.q{padding:12px 0;border-bottom:1px solid #ccc;display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px}
+.q strong{font-size:22px;line-height:1.2}.q strong small{display:block;font-size:13px;font-weight:400;color:#555}
+.q p{margin:0;max-width:80ch}.q p+p{color:#444;font-size:16px;margin-top:3px}
+.v{margin:8px 0;padding:0;list-style:none}.v li{padding:9px 0;border-bottom:1px solid #ccc;overflow-wrap:anywhere}
+.v b{display:block;font-size:15px;color:#555}
+@media print{@page{size:landscape;margin:10mm}.tools,button.main{display:none}.w{padding:0;max-width:none}body{font-size:12px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,.q,.v li{break-inside:avoid}#grid td:first-child{position:static}.tw{overflow:visible}.c{width:22px;height:22px;font-size:11px}th,td{padding:3px}.nm{text-decoration:none}}
+</style>
+</head>
+<body>
+<form id="login" class="w">
+  <h1>Tableau de bord</h1>
+  <p class="sub">« Ma Bohème » de Rimbaud · 2as · découverte</p>
+  <div id="urlBox"><label for="url">Adresse du script (elle se termine par /exec)</label><input id="url" type="url" placeholder="https://script.google.com/macros/s/…/exec"></div>
+  <label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" required>
+  <button class="main" id="go">Ouvrir</button>
+  <p class="err" id="err" role="alert" hidden></p>
+</form>
+<main class="w" id="app" hidden>
+  <h1>« Ma Bohème » de Rimbaud</h1>
+  <p class="sub">2as · travail de découverte · <span id="maj" aria-live="polite"></span></p>
+  <div class="sum" id="sum"></div>
+  <div class="tools">
+    <select id="fc" aria-label="Classe"></select>
+    <select id="tri" aria-label="Trier"><option value="nom">Ordre alphabétique</option><option value="moins">Les moins avancés d’abord</option><option value="plus">Les plus avancés d’abord</option></select>
+    <input id="rech" type="search" placeholder="Chercher un élève" aria-label="Chercher un élève">
+    <button type="button" id="act">Actualiser</button><button type="button" id="imp">Imprimer</button>
+  </div>
+  <div class="leg"><span><i class="c c1">✓</i>réussie du premier coup</span><span><i class="c c2">3</i>réussie en 3 essais</span><span><i class="c c3">C</i>correction consultée</span><span><i class="c c4">2</i>en cours, 2 essais</span><span><i class="c c0">–</i>pas commencée</span></div>
+  <div class="tw"><table id="grid"></table></div>
+  <p class="note" id="vide"></p>
+  <h2>Ce qui a posé problème</h2>
+  <p class="note">Questions manquées au premier essai, de la plus manquée à la moins manquée.</p>
+  <div id="diff"></div>
+  <h2>Les questions des élèves</h2><ul class="v" id="qs"></ul>
+  <h2>Ce qui les a fait sourire</h2><ul class="v" id="so"></ul>
+</main>
+<script>
+{
+const MISSIONS=[{"nom":"Mission 1 · Le titre","steps":[{"tag":"J’observe","q":[["Le titre commence par un déterminant possessif. Que montre-t-il ?","Le poète parle de sa propre bohème, de son expérience personnelle."],["Le mot entre parenthèses, « Fantaisie », est…","un sous-titre qui annonce le ton du poème"]]},{"tag":"Je cherche · les mots du titre","q":[["D’où vient le mot « bohème » ?","De la Bohême, une région d’Europe centrale (aujourd’hui en République tchèque)."],["Au XIXe siècle, la « vie de bohème » des jeunes artistes, racontée par Henri Murger, est une vie…","pauvre, libre et insouciante"],["Le mot « fantaisie » a deux sens. Lesquels ?","L’imagination, le caprice ; en musique, une pièce libre qui ne suit pas de forme fixe."]]},{"tag":"Je cherche · Rimbaud en 1870","q":[["En 1870, Rimbaud…","a 15-16 ans et vit à Charleville, dans les Ardennes, auprès d’une mère sévère."],["Que fait Rimbaud fin août, puis en octobre 1870 ?","Il fugue à Paris en train, sans billet (il est arrêté), puis repart à pied vers la Belgique et Douai."],["Le Cahier de Douai, c’est…","les 22 poèmes que Rimbaud recopie à Douai, à l’automne 1870, pour le poète Paul Demeny"]]},{"tag":"J’applique · le titre","q":[["D’après ce que tu viens de découvrir, que promet le titre « Ma Bohème (Fantaisie) » ?","Une vie libre, errante, pauvre et insouciante, que le poète fait sienne (« Ma ») ; « Fantaisie » annonce une œuvre d’imagination, légère, qui prend des libertés avec les règles."],["Quel lien fais-tu entre la vie de Rimbaud en 1870 et ce titre ?","Ses fugues à pied, sans argent, ressemblent à la vie errante des bohèmes."]]}]},{"nom":"Mission 2 · Les modèles","steps":[{"tag":"J’observe · Qui suis-je ?","q":[["« Je suis une divinité grecque qui souffle l’inspiration aux poètes. »","la Muse"],["« Je suis un instrument à cordes qui a donné son nom au lyrisme. »","la lyre"],["« J’ai juré fidélité à mon seigneur. »","le féal"],["« Je sème des cailloux pour retrouver mon chemin. »","le Petit Poucet"],["« Je suis une constellation qui guide les voyageurs vers le nord. »","la Grande-Ourse"]]},{"tag":"Je cherche · les modèles du poète","q":[["Lequel de ces groupes réunit trois poètes romantiques ?","Lamartine, Hugo, Musset"],["Pour les romantiques, le poète est…","un être inspiré qui exprime son « moi » et ses émotions ; la nature est sa confidente"],["En mai 1870, Rimbaud écrit à Théodore de Banville parce que…","il l’admire (Banville est le chef de file des parnassiens) et espère être publié dans Le Parnasse contemporain."],["Quel mot de la poésie vient de « lyre » ?","le lyrisme : une poésie où le « je » exprime ses sentiments"]]},{"tag":"Je cherche · le féal, le conte, le ciel, le sonnet","q":[["Au Moyen Âge, un « féal » est…","un vassal fidèle à son seigneur, à qui il a juré « foi »"],["Le Petit Poucet (Charles Perrault, 1697) sème des cailloux…","pour retrouver le chemin de la maison"],["À quoi la Grande-Ourse (sept étoiles, en forme de casserole) servait-elle aux voyageurs ?","à trouver l’étoile Polaire, donc le nord"],["Un sonnet compte…","14 vers : deux quatrains puis deux tercets"]]},{"tag":"J’applique · le sonnet","q":[["« Ma Bohème » compte 14 vers : deux strophes de 4 vers, puis deux strophes de 3 vers. C’est donc…","un sonnet"],["Rimes des quatrains : crevées / idéal / féal / rêvées, puis trou / course / Ourse / frou-frou. Les deux quatrains ont-ils les mêmes rimes, comme dans un sonnet régulier ?","Non : Rimbaud prend des libertés avec le sonnet."]]}]},{"nom":"Mission 3 · Le poème","steps":[{"tag":"J’observe","q":[["Qui parle dans ce poème ?","le poète lui-même, à la 1re personne (« je », « mon », « mes »)"],["Ton impression d’ensemble : le ton du poème est plutôt…","joyeux, plein de liberté et d’humour"]]},{"tag":"Je relève · chasse aux indices","q":[["Vers 3 : clique sur les deux mots venus de la mythologie et du Moyen Âge.","Muse, féal"],["Vers 6 et 7 : clique sur le personnage de conte et sur la constellation.","Petit-Poucet, Grande-Ourse"],["Vers 6 et 7 : le Petit Poucet semait des cailloux. Clique sur ce que sème le poète.","rimes"],["Vers 13 : clique sur l’instrument de musique.","lyres"]]},{"tag":"Je relève · ce qui fait sourire","q":[["Vers 4 : juste après l’appel à la Muse, clique sur l’interjection familière (trois mots).","Oh, là, là"],["Vers 5 : clique sur les deux mots du quotidien qui n’ont « rien à faire » dans un sonnet noble.","culotte, trou"],["Vers 13 et 14 : avec quoi le poète joue-t-il de ses « lyres » ? Clique sur l’objet.","élastiques"]]},{"tag":"J’applique · sérieux ou humour ?","q":[["« j’égrenais dans ma course / Des rimes » (v. 6-7). Comme le Petit Poucet, le poète sème…","des rimes : il compose des vers en marchant"],["« Muse ! » puis, au vers suivant, « Oh ! là ! là ! » : quel effet produit ce contraste ?","un effet comique : le cri familier casse le ton noble de l’invocation"],["Rimbaud reprend-il ces références avec sérieux ?","Pas vraiment : il s’en amuse. Le chevalier de la Muse a une culotte trouée et sa lyre est faite d’élastiques de souliers."]]}]}];
+const STEPS=MISSIONS.flatMap(m=>m.steps),NQ=STEPS.reduce((a,s)=>a+s.q.length,0);
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const UK='tb-ma-boheme-url';let url=window.SYNC_URL||store.get(UK),mdp='',DATA=[],open=new Set(),last=0,busy=false;
+$('urlBox').hidden=!!window.SYNC_URL;$('url').value=url;
+const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim();
+const toks=t=>norm(t).split(' ').filter(Boolean).sort();
+const kc=t=>norm(t).replace(/ /g,'');
+function near(a,b){ // au plus une lettre de différence
+  if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;
+  let i=0;while(i<a.length&&a[i]===b[i])i++;
+  return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)}
+function find(r,L){
+  const t=toks(r.nom),j=t.join(' ');
+  const q=kc(r.nom),rot=x=>{const y=kc(x.nom);return y.length===q.length&&(y+y).includes(q)}; // « Abou Nassif » = « ABOUNASSIF »
+  const tests=[x=>x.t.join(' ')===j,rot,x=>t.length>1&&x.t.length>1&&(t.every(k=>x.t.includes(k))||x.t.every(k=>t.includes(k))),x=>j.length>7&&near(x.t.join(' '),j)];
+  for(const f of tests){let c=L.filter(f);if(c.length>1)c=c.filter(x=>kc(x.classe)===kc(r.classe));if(c.length===1)return c[0]}
+  return null}
+const nbDone=r=>r?r.etapes.filter(x=>x.f).length:0;
+const better=(a,b)=>!b||nbDone(a)>nbDone(b)||(nbDone(a)===nbDone(b)&&(a.score>b.score||(a.score===b.score&&a.date>b.date)));
+function build(d){
+  const L=d.liste.map(x=>({nom:x.nom,classe:x.classe,t:toks(x.nom),r:null,k:'L'+kc(x.classe)+toks(x.nom).join(' ')})),O=new Map();
+  d.eleves.forEach(r=>{let x=find(r,L);
+    if(!x){const k='H'+kc(r.classe)+toks(r.nom).join(' ');x=O.get(k);if(!x){x={nom:r.nom,classe:r.classe,r:null,k,hors:L.length>0};O.set(k,x)}}
+    if(better(r,x.r))x.r=r});
+  return L.concat([...O.values()])}
+async function load(){
+  if(busy)return;busy=true;
+  try{
+    const rep=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'tableau',motDePasse:mdp})});
+    const d=await rep.json();
+    if(!d.ok){const e=new Error();e.c=d.erreur;throw e}
+    DATA=build(d);last=Date.now();
+    if(!window.SYNC_URL)store.set(UK,url);
+    if($('app').hidden){$('login').hidden=true;$('app').hidden=false}
+    const cs=[...new Map(DATA.filter(x=>x.classe).map(x=>[kc(x.classe),x.classe])).entries()].sort((a,b)=>a[1].localeCompare(b[1],'fr',{numeric:true})),v=$('fc').value;
+    $('fc').innerHTML='<option value="">Toutes les classes</option>'+cs.map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');
+    if(cs.some(c=>c[0]===v))$('fc').value=v;
+    $('maj').textContent='mis à jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    draw();
+  }catch(e){
+    const m={'mot-de-passe':'Mot de passe incorrect.','a-changer':'Le mot de passe du script est encore « changez-moi ». Remplacez-le dans Apps Script, puis déployez une nouvelle version.'}[e.c]||'Connexion impossible. Vérifiez Internet, l’adresse /exec et l’accès « Tout le monde » du déploiement.';
+    if($('app').hidden){$('err').textContent=m;$('err').hidden=false}else $('maj').textContent='actualisation impossible, nouvel essai dans 30 secondes';
+  }finally{busy=false;$('go').disabled=false;$('go').textContent='Ouvrir'}}
+function cell(x){
+  if(!x||(!x.f&&!x.t))return '<i class="c c0">–</i>';
+  if(x.v)return '<i class="c c3" title="Correction consultée">C</i>';
+  if(x.f)return x.t<=1?'<i class="c c1" title="Réussie du premier coup">✓</i>':`<i class="c c2" title="Réussie en ${x.t} essais">${x.t}</i>`;
+  return `<i class="c c4" title="En cours, ${x.t} essai(s)">${x.t}</i>`}
+const quand=t=>t?new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+function draw(){
+  const c=$('fc').value,s=norm($('rech').value),tri=$('tri').value;
+  const cl=DATA.filter(x=>!c||kc(x.classe)===c),on=cl.filter(x=>x.r),fin=on.filter(x=>nbDone(x.r)===STEPS.length);
+  const moy=fin.length?(fin.reduce((a,x)=>a+x.r.premier,0)/fin.length).toFixed(1).replace('.',','):'–';
+  $('sum').innerHTML=[[cl.length,'élèves'],[cl.length-on.length,'pas encore connectés'],[on.length-fin.length,'en cours'],[fin.length,'ont terminé'],[moy+(fin.length?' / '+NQ:''),'justes du premier coup, en moyenne (travaux terminés)']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+  let v=cl.filter(x=>!s||norm(x.nom).includes(s));
+  const az=(a,b)=>a.nom.localeCompare(b.nom,'fr');
+  v.sort(tri==='nom'?az:(a,b)=>(nbDone(a.r)-nbDone(b.r)||(a.r?1:0)-(b.r?1:0))*(tri==='plus'?-1:1)||az(a,b));
+  let h='<thead><tr><th></th>'+MISSIONS.map(m=>`<th class="m" colspan="${m.steps.length}">${esc(m.nom)}</th>`).join('')+'<th class="m" colspan="4"></th></tr><tr><th class="l">Élève</th>'+MISSIONS.map(m=>m.steps.map((p,i)=>`<th class="${i?'':'m'}" title="${esc(p.tag)}">Ét. ${i+1}</th>`).join('')).join('')+`<th class="m">Score<br>/ ${NQ}</th><th>1er coup<br>/ ${NQ}</th><th>Coups de<br>pouce</th><th>Dernier<br>envoi</th></tr></thead><tbody>`;
+  v.forEach(x=>{const r=x.r,sm=`<small>${esc(x.classe||'classe non indiquée')}${x.hors?' · hors liste':''}</small>`;let k=0;
+    h+=`<tr class="${r?'':'off'}"><td class="l">${r?`<button type="button" class="nm" data-k="${esc(x.k)}" aria-expanded="${open.has(x.k)}">${esc(x.nom)}</button>`:`<b>${esc(x.nom)}</b>`}${sm}</td>`+MISSIONS.map(m=>m.steps.map((p,i)=>`<td class="${i?'':'m'}">${cell(r&&r.etapes[k++])}</td>`).join('')).join('')+(r?`<td class="m"><b>${r.score}</b></td><td>${r.premier}</td><td>${r.aides}</td><td>${quand(r.date)}</td>`:'<td class="m">–</td><td>–</td><td>–</td><td>–</td>')+'</tr>';
+    if(r&&open.has(x.k)){const bad=STEPS.flatMap((p,i)=>((r.etapes[i]||{}).e||[]).map(n=>p.q[n]&&p.q[n][0]).filter(Boolean));
+      h+=`<tr class="det"><td colspan="${STEPS.length+5}">${norm(r.nom)!==norm(x.nom)?`<p>Nom saisi par l’élève : ${esc(r.nom)}</p>`:''}<p><b>Sa question :</b> ${esc(r.question)||'aucune'}</p><p><b>Ce qui l’a fait sourire :</b> ${esc(r.sourire)||'non complété'}</p><p><b>Manqué au premier essai :</b> ${bad.length?'':'rien'}</p>${bad.map(b=>`<p>– ${esc(b)}</p>`).join('')}</td></tr>`}});
+  $('grid').innerHTML=h+'</tbody>';
+  $('vide').textContent=v.length?'Cliquez sur un nom pour voir le détail.':(DATA.length?'Aucun élève ne correspond.':'Aucun résultat pour l’instant. Collez votre liste dans l’onglet « Liste » ou attendez les premiers envois.');
+  const D=[];STEPS.forEach((p,i)=>{const t=on.filter(x=>(x.r.etapes[i]||{}).t>0);p.q.forEach((q,n)=>{const f=t.filter(x=>(x.r.etapes[i].e||[]).includes(n)).length;if(f)D.push({q,f,t:t.length})})});
+  D.sort((a,b)=>b.f/b.t-a.f/a.t||b.f-a.f);
+  $('diff').innerHTML=D.slice(0,8).map(d=>`<div class="q"><strong>${Math.round(100*d.f/d.t)} %<small>${d.f} sur ${d.t}</small></strong><div><p>${esc(d.q[0])}</p><p>Réponse : ${esc(d.q[1])}</p></div></div>`).join('')||'<p>Rien à signaler pour l’instant.</p>';
+  const li=f=>on.filter(x=>x.r[f]).sort(az).map(x=>`<li><b>${esc(x.nom)}</b>${esc(x.r[f])}</li>`).join('')||'<li>Rien pour l’instant.</li>';
+  $('qs').innerHTML=li('question');$('so').innerHTML=li('sourire');
+}
+$('login').addEventListener('submit',e=>{e.preventDefault();$('err').hidden=true;
+  if(!window.SYNC_URL)url=$('url').value.trim();mdp=$('mdp').value;
+  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){$('err').textContent='L’adresse doit commencer par https://script.google.com et se terminer par /exec.';$('err').hidden=false;$('urlBox').hidden=false;return}
+  $('go').disabled=true;$('go').textContent='Connexion…';load()});
+['fc','tri'].forEach(i=>$(i).addEventListener('change',draw));$('rech').addEventListener('input',draw);
+$('act').addEventListener('click',load);$('imp').addEventListener('click',()=>print());
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.nm');if(!b)return;const k=b.dataset.k;open.has(k)?open.delete(k):open.add(k);draw();[...document.querySelectorAll('.nm')].find(z=>z.dataset.k===k)?.focus()});
+setInterval(()=>{if(!$('app').hidden&&!document.hidden)load()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').hidden&&Date.now()-last>30000)load()});
+}
+</script>
+</body>
+</html>
