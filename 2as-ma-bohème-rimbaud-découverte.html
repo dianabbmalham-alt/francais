@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma Bohème de Rimbaud · découverte</title>
+<style>
+/* VOICE young and lively, yet with the polish of a prestigious school: confident, warm, encouraging
+   IDEA a detective's investigation file in Champville colours: three missions to solve, badges to earn, a final report
+   PICTURE the hero band with the mission map (three badges that light up), then the live missions themselves
+   COLOUR deep navy #14204a ground for hero, Champville cyan #1ba1db, purple #5b2a86, plum #9b2f6e, sun gold #f6c21c
+   TYPE system sans (Segoe UI / SF) heavy 800 for titles, regular for text; works offline
+   LAYOUT full-width hero band; content column 860px; each mission has its coloured header band; report at the end */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0c1024);--card:light-dark(#ffffff,#161b35);--ink:light-dark(#141a33,#eef1fb);--muted:light-dark(#5a6283,#a9b0cf);--line:light-dark(#e2e6f2,#2a3157);--navy:#14204a;--navy2:#1f2f6b;--cyan:#1ba1db;--purple:#5b2a86;--plum:#9b2f6e;--gold:#f6c21c;--green:light-dark(#0f8a4c,#4fd18e);--greenbg:light-dark(#e3f6ea,#10301f);--red:light-dark(#d33a4f,#ff7a8b);--redbg:light-dark(#fdebee,#3a1820);--soft:light-dark(#eef1f9,#1c2244)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,4vw)}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#2a4aa8 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,#5b2a86 0%,transparent 60%),var(--navy);padding:22px 0 34px}
+.hero svg.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero .wrap{position:relative}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
+.cardzone{display:grid;place-items:center;padding:10px 0}
+@media(max-width:760px){.herogrid .kicker{order:1;justify-self:start}.herogrid h1{order:2}.herogrid .lead{order:3}.cardzone{order:4!important}.herogrid .id{order:5}}
+.pcard{width:min(100%,360px);background:#fff;color:#14204a;border-radius:22px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.4);transition:transform .4s}
+.pcard:hover{transform:rotate(0) scale(1.02)}
+.ptop{background:linear-gradient(90deg,#14204a,#2a3f8f);color:#f6c21c;font-weight:800;font-size:13px;letter-spacing:.02em;padding:9px 16px}
+.plogos{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px 16px 6px}
+.plogos img{height:74px;width:auto}
+.plogos i{width:2px;height:58px;background:linear-gradient(#fff0,#d4a514,#fff0)}
+.pid{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.avatar{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;background:linear-gradient(135deg,#1ba1db,#5b2a86 60%,#9b2f6e)}
+.pname{font-weight:800;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.pclass{color:#5a6283;font-size:15px}
+.pbadges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 16px 12px}
+.badge{text-align:center}
+.badge .medal{margin:0 auto 4px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#8a93b5;background:#eef1f9;border:2px dashed #c4cbe2;transition:transform .5s}
+.badge.won .medal{background:radial-gradient(circle at 35% 30%,#ffe680,#f6c21c 55%,#c9940a);color:#14204a;border:2px solid #fff;box-shadow:0 0 0 2px #f6c21c;transform:rotate(-10deg) scale(1.06)}
+.badge b{display:block;font-size:13px;line-height:1.2}
+.badge small{font-size:12px;color:#5a6283}
+.pfoot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#fff;padding:7px 16px;background:linear-gradient(90deg,#1ba1db,#5b2a86,#9b2f6e,#f6c21c)}
+.logos{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logos img{height:clamp(58px,11vw,84px);width:auto;background:#fff;border-radius:16px;padding:5px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.kicker{display:inline-block;margin-top:22px;background:var(--gold);color:var(--navy);font-weight:800;font-size:15px;padding:4px 14px;border-radius:999px}
+.hero h1{font-size:clamp(34px,5.2vw,54px);line-height:1.02;letter-spacing:-.025em;font-weight:800;margin:12px 0 8px;text-wrap:balance}
+.hero h1 span{background:linear-gradient(90deg,#5fd3ff,#f6c21c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:0;font-size:18px;color:#d8def5;max-width:40em}
+.id{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px}
+.id label{color:#fff}
+label{font-weight:700;font-size:15px;display:block;margin-bottom:5px}
+input[type=text],textarea{font:inherit;font-size:16px;width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.id input{border-color:transparent}
+input[type=text]:focus,textarea:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:20px}
+.rules div{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;font-size:15px;color:#e6eaf9}
+.rules b{color:var(--gold);display:block;font-size:16px}
+/* progress */
+.prog{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+.bar{flex:1;height:14px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--plum));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.stars{display:flex;align-items:center;gap:6px;font-weight:800;white-space:nowrap}
+.stars svg{width:22px;height:22px}
+.pc{font-size:14px;color:var(--muted);white-space:nowrap}
+/* missions */
+.mission{margin-top:30px;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 10px 30px rgba(20,32,74,.08);border:1px solid var(--line)}
+.mhead{--c:var(--cyan);color:#fff;background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 55%,var(--navy)));padding:18px 20px;display:flex;align-items:center;gap:16px}
+.mnum{flex:none;width:62px;height:62px;border-radius:18px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:30px;font-weight:800;border:2px solid rgba(255,255,255,.35)}
+.mhead h2{margin:0;font-size:clamp(22px,3.6vw,28px);line-height:1.1;font-weight:800}
+.mhead small{color:rgba(255,255,255,.85);font-size:14px}
+.mbody{padding:6px 18px 18px}
+.step{--c:var(--cyan);border:2px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;position:relative;background:var(--card);transition:border-color .3s,box-shadow .3s}
+.step.current{border-color:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 14%,transparent)}
+.step.done{border-color:var(--green)}
+.step.locked{background:var(--soft);border-style:dashed}
+.step.locked .lk{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px}
+.step.locked .lk svg{width:18px;height:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#fff;background:var(--c);border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.step.done .pill{background:var(--green)}
+.step.locked .pill{background:var(--muted)}
+.ask{margin:0 0 10px;font-weight:700;font-size:18px}
+.item{padding:10px 0;border-top:1px dashed var(--line)}
+.item:first-of-type{border-top:0}
+.sent{font-size:18px;margin-bottom:8px}
+.sent b{color:var(--c)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt,.tok{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
+.tok{border-radius:10px;padding:6px 11px;min-width:44px;font-weight:600}
+.opt:hover,.tok:hover{border-color:var(--c);transform:translateY(-1px)}
+.opt:active,.tok:active{transform:scale(.97)}
+.opt[aria-pressed=true],.tok[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.ok{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
+.ko{background:var(--redbg)!important;border-color:var(--red)!important;color:var(--ink)!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.btn{font:inherit;font-weight:800;font-size:16px;min-height:48px;padding:10px 20px;border-radius:14px;border:0;background:var(--navy);color:#fff;cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--navy) 60%,#000);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--navy) 60%,#000)}
+.btn.help{background:var(--gold);color:var(--navy);box-shadow:0 4px 0 #b98d00}
+.btn.help svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
+.btn.soft{background:transparent;color:var(--muted);border:2px dashed var(--line);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.tip{display:flex;gap:10px;align-items:flex-start;margin-top:10px;background:light-dark(#fff8dc,#2e2710);border:2px solid var(--gold);border-radius:16px;padding:10px 12px;font-size:16px;animation:slide .35s ease-out}
+.tip svg{flex:none;width:26px;height:26px}
+.nudge{margin:10px 0 0;font-weight:700;color:light-dark(#9a6b00,var(--gold));font-size:15px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:16px;font-weight:600}
+.fb.good{background:var(--greenbg);color:var(--green)}
+.fb.bad{background:var(--redbg)}
+.stamp{position:absolute;top:-16px;right:16px;background:var(--green);color:#fff;font-weight:800;font-size:16px;padding:5px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(15,138,76,.35)}
+.retiens{position:relative;border-radius:20px;padding:18px;margin:16px 0;background:linear-gradient(135deg,light-dark(#fffaf0,#221d0f),light-dark(#fff3cc,#2b2410));border:2px solid var(--gold);animation:slide .45s ease-out}
+.retiens h3{margin:0 0 8px;font-size:20px;font-weight:800;color:light-dark(#8a6400,var(--gold));display:flex;align-items:center;gap:8px}
+.retiens h3 svg{width:24px;height:24px}
+.retiens .tw{overflow-x:auto}
+.retiens table{width:100%;border-collapse:collapse;font-size:16px}
+.retiens th{text-align:left;font-size:13px;color:var(--muted);padding:4px 8px}
+.retiens td{padding:7px 8px;border-top:1px solid color-mix(in srgb,var(--gold) 40%,transparent);vertical-align:top}
+.retiens td:first-child{font-weight:800}
+.retiens p{margin:10px 0 0;font-weight:700}
+.doneline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:var(--greenbg);color:var(--green);font-weight:700;border-radius:12px;padding:8px 12px}
+.link{font:inherit;font-size:15px;font-weight:700;background:none;border:0;color:var(--purple);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.unlock{text-align:center;font-weight:800;color:var(--green);margin:6px 0 0}
+.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes slide{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:600px){.retiens tr:first-child{display:none}.retiens tr{display:block;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}.retiens td{display:block;border:0;padding:2px 4px}.retiens td:last-child:not(:nth-child(2)){font-style:italic;color:var(--muted)}}
+.bonus{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:10px 14px;border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:15px;border:2px dashed var(--line)}
+.bonus svg{flex:none;width:30px;height:30px;padding:6px;border-radius:50%;background:var(--c,var(--cyan));color:#fff}
+.bonus:hover{border-color:var(--gold)}
+/* report */
+.report{margin:34px 0 60px;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,32,74,.08)}
+.rhead{background:var(--navy);color:#fff;padding:30px 24px 26px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.seal{width:150px;text-align:center}
+.seal .wait{width:130px;height:130px;margin:0 auto;border-radius:50%;border:3px dashed rgba(255,255,255,.35);display:grid;place-items:center;padding:14px;font-size:13px;line-height:1.3;color:#c9d0ee}
+.seal .ink{position:relative;width:124px;height:124px;margin:0 auto;border-radius:50%;background:#fff;padding:6px;transform:rotate(-12deg);box-shadow:0 0 0 4px #f6c21c,0 0 0 8px rgba(246,194,28,.35),0 10px 24px rgba(0,0,0,.4)}
+.seal .ink img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.seal .ribbon{display:inline-block;margin-top:12px;background:#f6c21c;color:#14204a;font-weight:800;font-size:13px;line-height:1.2;padding:5px 10px;border-radius:8px;transform:rotate(-4deg)}
+.seal.stampin .ink{animation:stampin .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampin{0%{transform:scale(2.6) rotate(-30deg);opacity:0}60%{transform:scale(.92) rotate(-10deg);opacity:1}100%{transform:scale(1) rotate(-12deg)}}
+.ring{width:118px;height:118px}
+.rhead h2{margin:0 0 4px;font-size:clamp(24px,4vw,32px);font-weight:800}
+.rhead p{margin:0;color:#c9d0ee}
+.rbody{padding:18px 20px}
+.rbody ul{padding-left:20px;margin:6px 0 12px}
+#bilanTxt{font-size:14px;min-height:190px;margin-top:6px}
+.teams{margin-top:12px;font-size:16px;background:var(--soft);border-radius:14px;padding:12px 14px}
+.teams a{color:var(--purple);font-weight:800}
+.note{font-size:14px;color:var(--muted)}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(max-width:760px){.herogrid{grid-template-columns:1fr}.cardzone{order:-1}.intro{display:contents}}
+@media(max-width:600px){.mhead{padding:14px}.mnum{width:50px;height:50px;font-size:24px}.mbody{padding:4px 12px 14px}.step{padding:13px}.rhead{grid-template-columns:1fr;justify-items:start}.seal{justify-self:center}.ring{width:96px;height:96px}.pc{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* poème */
+.poem{margin-top:30px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,32,74,.08);overflow:hidden}
+.poem summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(120deg,var(--gold),#ffe27a);color:var(--navy);font-weight:800;font-size:clamp(19px,3vw,23px)}
+.poem summary::-webkit-details-marker{display:none}
+.poem summary::after{content:"▾";margin-left:auto;transition:transform .3s}
+.poem:not([open]) summary::after{transform:rotate(-90deg)}
+.poem .pbody{padding:6px 20px 18px}
+.ctx{font-size:15px;color:var(--muted);margin:10px 0 4px}
+.ptitle{font-weight:800;font-size:20px;margin:14px 0 6px;text-align:center}
+.vers{margin:0;padding:0;list-style:none}
+.vers li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px;font-size:17px;line-height:1.5}
+.vers li span:first-child{color:var(--muted);font-size:13px;text-align:right;padding-right:8px;padding-top:3px}
+.vers li.gap{margin-top:12px}
+.auteur{text-align:right;font-style:italic;color:var(--muted);font-size:15px;margin:10px 0 0}
+.extrait{border-left:5px solid var(--c);background:var(--soft);border-radius:0 14px 14px 0;padding:10px 12px 10px 4px;margin:14px 0 4px}
+.extrait .vers li{font-size:16px}
+.tok{font-family:Georgia,"Times New Roman",serif;font-size:17px}
+</style>
+<style>
+.plogos img{height:96px}
+.prof{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-size:15px;color:#e6eaf9}
+.prof i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#14204a;background:#f6c21c}
+.prof b{color:#fff}
+.pteach{text-align:center;font-size:13px;color:#5a6283;padding:0 16px 4px}
+.pteach b{color:#14204a}
+select{font:inherit;font-size:16px;width:100%;padding:11px 13px;border:2px solid transparent;border-radius:12px;background:var(--card);color:var(--ink)}
+select:focus{outline:3px solid var(--gold);outline-offset:2px}
+.method{margin-top:30px;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:16px 20px;box-shadow:0 10px 30px rgba(20,32,74,.08)}
+.method h2{margin:0 0 6px;font-size:20px;font-weight:800}
+.method ul{margin:6px 0 0;padding-left:20px}
+.method li{margin:4px 0}
+@media(max-width:760px){.herogrid .prof{order:3;justify-self:start}}
+.mini{margin:0 0 10px;padding:10px 12px;border-radius:14px;background:var(--soft);border:2px dashed var(--c);font-size:15px}
+.mini a{color:var(--purple);font-weight:700}
+.sent small{display:block;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="deco" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd3ff"/><stop offset="1" stop-color="#1b5fb8"/></linearGradient></defs>
+    <path d="M760 60 A250 250 0 1 0 760 400" fill="none" stroke="url(#cg)" stroke-width="46" stroke-opacity=".18"/>
+    <path d="M720 120 A170 170 0 1 0 720 340" fill="none" stroke="#9b2f6e" stroke-width="30" stroke-opacity=".22"/>
+    <circle cx="600" cy="205" r="62" fill="#f6c21c" fill-opacity=".22"/>
+    <g fill="#f6c21c" fill-opacity=".7"><circle cx="520" cy="60" r="4"/><circle cx="575" cy="85" r="4"/><circle cx="625" cy="80" r="4"/><circle cx="670" cy="100" r="4"/><circle cx="690" cy="150" r="4"/><circle cx="745" cy="140" r="4"/><circle cx="735" cy="90" r="4"/></g>
+    <g fill="#f6c21c" fill-opacity=".55"><circle cx="90" cy="70" r="3"/><circle cx="160" cy="30" r="2"/><circle cx="420" cy="60" r="2"/><circle cx="300" cy="380" r="2"/></g>
+  </svg>
+  <div class="wrap herogrid">
+    <div class="intro">
+      <span class="kicker">2as · Classe inversée · Découverte · 15 min</span>
+      <h1>«&nbsp;Ma Bohème&nbsp;» <span>de Rimbaud</span></h1>
+      <p class="lead">À faire à la maison, avant le cours. Trois missions pour découvrir la culture littéraire cachée dans le poème : les mots du titre, les modèles du poète, puis une chasse aux indices dans le sonnet. En classe, nous partirons de tes découvertes.</p>
+      <p class="prof"><i>✎</i><span>Fiche préparée par <b class="teacher"></b></span></p>
+      <div class="id">
+        <div><label for="nom">Nom et prénom</label><input type="text" id="nom" autocomplete="name"></div>
+        <div><label for="classe">Classe</label><input type="text" id="classe" placeholder="2as …"></div>
+      </div>
+    </div>
+    <div class="cardzone">
+      <div class="pcard" aria-label="Ma carte d’enquêteur">
+        <div class="ptop">Carte d’enquêteur · 2026-2027</div>
+        <div class="plogos"><img src="data:image/jpeg;base64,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" alt="Collège Mariste Champville"></div>
+        <div class="pteach">Fiche préparée par <b class="teacher"></b></div>
+        <div class="pid"><div class="avatar" id="avatar">?</div><div><div class="pname" id="pname">Ton nom ici</div><div class="pclass" id="pclass">2as Bac français</div></div></div>
+        <div class="pbadges" id="map"></div>
+        <div class="pfoot"><span>Collège Mariste Champville</span><span>Français · 2as</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="rules">
+      <div><b>J’observe</b>Je lis et je repère ce qui m’intrigue.</div>
+      <div><b>Je cherche</b>Je découvre la culture littéraire du poème ; si j’hésite, je fais une mini-recherche.</div>
+      <div><b>Je relève</b>Je clique sur les mots du poème : c’est ma chasse aux indices.</div>
+      <div><b>Bloqué ?</b>Un coup de pouce t’attend à chaque étape.</div>
+  </div></div>
+</header>
+<div class="prog" aria-live="polite"><div class="wrap"><div class="bar"><i id="barFill"></i></div><span class="pc" id="progTxt"></span><span class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f6c21c" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span id="starN">0</span></span></div></div>
+<main class="wrap">
+  <details class="poem" open>
+    <summary>Le poème : lis-le deux fois, à voix basse puis à voix haute</summary>
+    <div class="pbody">
+      <p class="ctx"><b>Contexte.</b> Automne 1870 : Rimbaud a 16 ans. Il fugue, marche sur les routes et recopie ses poèmes dans un cahier. « Ma Bohème » est le dernier poème du <i>Cahier de Douai</i>.</p>
+      <p class="ptitle">Ma Bohème <span style="font-weight:400">(Fantaisie)</span></p>
+      <div id="poemFull"></div>
+      <p class="auteur">Arthur Rimbaud, <i>Cahier de Douai</i>, 1870</p>
+      <a class="bonus" href="https://www.youtube.com/watch?v=o_3RfOnibM4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg><span><b>Bonus vidéo</b> · si tu as Internet, écoute une lecture du poème (facultatif, en plus des 15 minutes).</span></a>
+    </div>
+  </details>
+  <div id="parts"></div>
+  <section class="report" aria-labelledby="rt">
+    <div class="rhead">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="#f6c21c" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .8s"/><text id="ringTxt" x="60" y="68" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">0</text></svg>
+      <div><h2 id="rt">Mon rapport d’enquête</h2><p id="scoreTxt"></p></div>
+      <div class="seal" id="seal" aria-live="polite"></div>
+    </div>
+    <div class="rbody">
+      <label for="sourire">Le mot ou l’image qui m’a fait sourire, et pourquoi</label>
+      <textarea id="sourire" rows="2" placeholder="Exemple : « … » (v. …), parce que …"></textarea>
+      <label for="maq" style="margin-top:12px">Ce que je n’ai pas compris / la question que je me pose</label>
+      <textarea id="maq" rows="3" placeholder="Un mot, un vers, une référence que je n’ai pas compris…"></textarea>
+      <div id="bilanList"></div>
+      <div class="row"><button class="btn" id="copy" type="button">Copier mon rapport</button><button class="btn soft" id="reset" type="button">Recommencer à zéro</button><span id="copyMsg" class="note" aria-live="polite"></span></div>
+      <label for="bilanTxt" style="margin-top:14px">Mon rapport à envoyer</label>
+      <textarea id="bilanTxt" readonly></textarea>
+      <div class="teams"><b>La veille du cours :</b> ouvre ton devoir dans Microsoft Teams, colle ton rapport (Ctrl + V) ou joins une capture d’écran, puis clique sur « Rendre ». Garde tes tableaux « Je retiens » : ils te serviront en classe pour les devinettes en classe.<br><a href="https://teams.microsoft.com" target="_blank" rel="noopener">Ouvrir Microsoft Teams</a> (teams.microsoft.com)</div>
+    </div>
+  </section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+const TEACHER='Diana Baaklini';
+document.querySelectorAll('.teacher').forEach(e=>e.textContent=TEACHER);
+const POEM=['Je m’en allais, les poings dans mes poches crevées ;','Mon paletot aussi devenait idéal ;','J’allais sous le ciel, Muse ! et j’étais ton féal ;','Oh ! là ! là ! que d’amours splendides j’ai rêvées !',
+ 'Mon unique culotte avait un large trou.','– Petit-Poucet rêveur, j’égrenais dans ma course','Des rimes. Mon auberge était à la Grande-Ourse.','– Mes étoiles au ciel avaient un doux frou-frou',
+ 'Et je les écoutais, assis au bord des routes,','Ces bons soirs de septembre où je sentais des gouttes','De rosée à mon front, comme un vin de vigueur ;',
+ 'Où, rimant au milieu des ombres fantastiques,','Comme des lyres, je tirais les élastiques','De mes souliers blessés, un pied près de mon cœur !'];
+const GAPS=[5,9,12];
+const versesHTML=(a,b)=>'<ol class="vers">'+POEM.slice(a-1,b).map((v,i)=>{const n=a+i;return `<li class="${GAPS.includes(n)&&n!==a?'gap':''}"><span>${n}</span><span>${v}</span></li>`}).join('')+'</ol>';
+document.getElementById('poemFull').innerHTML=versesHTML(1,14);
+const C=(s,opts,a)=>({k:'c',s,opts,a});
+const T=(s,toks,a)=>({k:'t',s,toks,a});
+const DEV=['la Muse','le Petit Poucet','la lyre','la Grande-Ourse','le féal'];
+const ROLE=['un artisan qui cherche la beauté parfaite et une forme impeccable : « l’art pour l’art »','un être inspiré qui exprime son « moi » et ses émotions ; la nature est sa confidente'];
+const TH='<tr><th>Thème</th><th>L’essentiel à retenir</th></tr>';
+const PARTS=[
+ {id:'p1',time:'environ 4 minutes',steps:[
+  {tag:'J’observe',ask:'Lis le titre du poème : « Ma Bohème (Fantaisie) ».',items:[
+    C('Le titre commence par un déterminant possessif. Que montre-t-il ?',['Le poète parle d’une région qui lui appartient.','Le poète parle de sa propre bohème, de son expérience personnelle.','Il désigne la bohème de tous les artistes.'],1),
+    C('Le mot entre parenthèses, « Fantaisie », est…',['le nom d’un personnage du poème','le lieu où se passe le poème','un sous-titre qui annonce le ton du poème'],2)],
+   hints:['Un déterminant possessif indique à qui appartient quelque chose : « mon », « ma », « mes »… Qui parle ici ?','« Ma » = la bohème du poète lui-même. Un mot entre parenthèses, après un titre, le complète : c’est un sous-titre.']},
+  {tag:'Je cherche · les mots du titre',ask:'Les mots du titre : choisis la bonne réponse.',mini:'tape « bohème », puis « fantaisie », dans le <a href="https://www.larousse.fr/dictionnaires/francais" target="_blank" rel="noopener">dictionnaire Larousse en ligne</a> ou sur le <a href="https://www.cnrtl.fr" target="_blank" rel="noopener">CNRTL</a>.',items:[
+    C('D’où vient le mot « bohème » ?',['D’un mot latin qui signifie « poète ».','De la Bohême, une région d’Europe centrale (aujourd’hui en République tchèque).','Du nom d’un peintre du XIXe siècle.'],1),
+    C('Au XIXe siècle, la « vie de bohème » des jeunes artistes, racontée par Henri Murger, est une vie…',['riche, confortable et bien réglée','religieuse et solitaire','pauvre, libre et insouciante'],2),
+    C('Le mot « fantaisie » a deux sens. Lesquels ?',['La peur ; en musique, une marche militaire.','L’imagination, le caprice ; en musique, une pièce libre qui ne suit pas de forme fixe.','Un mensonge ; en musique, un chant d’église.'],1)],
+   hints:['Pense aux mots de la même famille : bohème, Bohême, bohémiens. Pour « fantaisie », pense à « fantastique », « fantasque »… et à une musique qui fait ce qu’elle veut.','Bohême = région d’Europe centrale ; bohémiens = nomades ; vie de bohème = artistes pauvres mais libres. Fantaisie = imagination ; en musique, une forme libre.']},
+  {tag:'Je cherche · Rimbaud en 1870',ask:'Rimbaud en 1870 : choisis la bonne réponse.',mini:'cherche « Arthur Rimbaud » dans une encyclopédie ou un manuel : regarde sa date de naissance, sa ville et ce qu’il fait en 1870.',items:[
+    C('En 1870, Rimbaud…',['a 30 ans et vit à Paris.','a 15-16 ans et vit à Charleville, dans les Ardennes, auprès d’une mère sévère.','a 20 ans et vit à Bruxelles.'],1),
+    C('Que fait Rimbaud fin août, puis en octobre 1870 ?',['Il s’engage dans l’armée contre la Prusse.','Il part en vacances au bord de la mer avec sa famille.','Il fugue à Paris en train, sans billet (il est arrêté), puis repart à pied vers la Belgique et Douai.'],2),
+    C('Le Cahier de Douai, c’est…',['les 22 poèmes que Rimbaud recopie à Douai, à l’automne 1870, pour le poète Paul Demeny','le journal intime tenu par sa mère','un manuel scolaire de 1870'],0)],
+   hints:['Rimbaud est né en 1854 : calcule son âge. 1870, c’est l’année de la guerre contre la Prusse… et de ses fugues.','Il a 15-16 ans ; Izambard est son professeur ; il fugue (train sans billet, puis à pied) ; le Cahier de Douai réunit 22 poèmes recopiés pour Paul Demeny.'],
+   retiens:`<h3>Je retiens</h3><table>${TH}<tr><td>« bohème »</td><td>Vient de la Bohême (Europe centrale). Les bohémiens : peuples nomades, sans domicile fixe. La vie de bohème (Henri Murger, 1851) : la vie pauvre, libre et insouciante des jeunes artistes parisiens.</td></tr><tr><td>« fantaisie »</td><td>L’imagination, le caprice ; en musique, une pièce libre qui ne suit pas de forme fixe.</td></tr><tr><td>Rimbaud en 1870</td><td>15-16 ans, Charleville (Ardennes). Encouragé par Izambard, son professeur. Fugues : Paris en août (arrêté), Belgique et Douai à pied en octobre. Il recopie 22 poèmes pour Paul Demeny : le Cahier de Douai.</td></tr></table><p>« Ma Bohème » est le dernier poème du Cahier de Douai : il raconte ces fugues à pied.</p>`},
+  {tag:'J’applique · le titre',ask:'Que promet le titre ?',items:[
+    C('D’après ce que tu viens de découvrir, que promet le titre « Ma Bohème (Fantaisie) » ?',['Le récit sérieux d’un voyage bien organisé.','Une description géographique de la Bohême.','Une vie libre, errante, pauvre et insouciante, que le poète fait sienne (« Ma ») ; « Fantaisie » annonce une œuvre d’imagination, légère, qui prend des libertés avec les règles.'],2),
+    C('Quel lien fais-tu entre la vie de Rimbaud en 1870 et ce titre ?',['Ses fugues à pied, sans argent, ressemblent à la vie errante des bohèmes.','Aucun : Rimbaud n’a jamais quitté sa maison.'],0)],
+   hints:['Relis le « Je retiens » juste au-dessus : que signifient « bohème » et « fantaisie » ?','Bohème = liberté, errance, pauvreté ; Fantaisie = imagination, liberté avec les règles. Et en 1870, Rimbaud marche sur les routes…']}]},
+ {id:'p2',time:'environ 6 minutes',steps:[
+  {tag:'J’observe · Qui suis-je ?',ask:'Devinettes : retrouve qui parle.',items:[
+    C('« Je suis une divinité grecque qui souffle l’inspiration aux poètes. »',DEV,0),
+    C('« Je suis un instrument à cordes qui a donné son nom au lyrisme. »',DEV,2),
+    C('« J’ai juré fidélité à mon seigneur. »',DEV,4),
+    C('« Je sème des cailloux pour retrouver mon chemin. »',DEV,1),
+    C('« Je suis une constellation qui guide les voyageurs vers le nord. »',DEV,3)],
+   hints:['Ces cinq mots sont tous dans le poème. Commence par ceux dont tu es sûr : il n’en restera que quelques-uns.','Inspiration = la Muse ; instrument = la lyre ; fidélité au seigneur = le féal ; cailloux = le Petit Poucet ; constellation = la Grande-Ourse.']},
+  {tag:'Je cherche · les modèles du poète',ask:'Romantiques, parnassiens, la lyre : choisis la bonne réponse.',mini:'cherche « romantisme » et « Parnasse » dans un manuel de français ou une encyclopédie, et « lyrisme » dans le dictionnaire.',items:[
+    C('Lequel de ces groupes réunit trois poètes romantiques ?',['Leconte de Lisle, Banville, Heredia','Lamartine, Hugo, Musset','Ronsard, du Bellay, Pétrarque'],1),
+    C('Pour les romantiques, le poète est…',ROLE,1),
+    C('En mai 1870, Rimbaud écrit à Théodore de Banville parce que…',['il l’admire (Banville est le chef de file des parnassiens) et espère être publié dans Le Parnasse contemporain.','il veut se moquer de lui.','Banville est son professeur de français.'],0),
+    C('Quel mot de la poésie vient de « lyre » ?',['la rime','le sonnet','le lyrisme : une poésie où le « je » exprime ses sentiments'],2)],
+   hints:['Romantisme = le « moi », les émotions, la nature. Parnasse = « l’art pour l’art », la forme parfaite. La lyre est l’instrument d’Apollon et d’Orphée.','Romantiques : Lamartine, Hugo, Musset. Parnassiens : Leconte de Lisle, Banville, Heredia. Rimbaud admire Banville. Les Muses : filles de Zeus. Lyre → lyrisme.']},
+  {tag:'Je cherche · le féal, le conte, le ciel, le sonnet',ask:'Choisis la bonne réponse.',mini:'cherche « féal » sur le <a href="https://www.cnrtl.fr" target="_blank" rel="noopener">CNRTL</a>, puis « Grande Ourse » et « sonnet » dans une encyclopédie.',items:[
+    C('Au Moyen Âge, un « féal » est…',['un vassal fidèle à son seigneur, à qui il a juré « foi »','un ennemi du roi','un marchand ambulant'],0),
+    C('Le Petit Poucet (Charles Perrault, 1697) sème des cailloux…',['pour nourrir les oiseaux','pour jouer avec ses frères','pour retrouver le chemin de la maison'],2),
+    C('À quoi la Grande-Ourse (sept étoiles, en forme de casserole) servait-elle aux voyageurs ?',['à trouver l’étoile Polaire, donc le nord','à prévoir la pluie','à compter les jours'],0),
+    C('Un sonnet compte…',['12 vers : trois quatrains','14 vers : deux quatrains puis deux tercets','14 vers : deux tercets puis deux quatrains'],1)],
+   hints:['« Féal » est de la famille de « fidèle ». Un quatrain = 4 vers, un tercet = 3 vers. Le Petit Poucet a des parents très pauvres…','Féal = vassal fidèle ; le chevalier sert sa dame ; Poucet = retrouver la maison ; Grande-Ourse = le nord ; sonnet = 4 + 4 + 3 + 3.'],
+   retiens:`<h3>Je retiens</h3><table>${TH}<tr><td>Romantiques et parnassiens</td><td>Romantiques (Lamartine, Hugo, Musset, Vigny) : le poète inspiré exprime son « moi » ; la nature est sa confidente. Parnassiens (Leconte de Lisle, Banville, Gautier, Heredia) : « l’art pour l’art », le poète-artisan cherche la forme parfaite. Rimbaud admire Banville et lui écrit en mai 1870.</td></tr><tr><td>La Muse et la lyre</td><td>Les neuf Muses, filles de Zeus et de Mnémosyne, inspirent les arts ; invoquer la Muse, c’est lui demander l’inspiration. La lyre, instrument d’Apollon et d’Orphée, a donné le mot « lyrisme ».</td></tr><tr><td>« féal »</td><td>Au Moyen Âge, le vassal fidèle à son seigneur. Dans l’amour courtois, le chevalier sert sa dame comme un vassal.</td></tr><tr><td>Petit Poucet, Grande-Ourse</td><td>Perrault, 1697 : abandonné dans la forêt, le Petit Poucet sème des cailloux pour retrouver la maison. La Grande-Ourse (7 étoiles) indique le nord aux voyageurs.</td></tr><tr><td>Le sonnet</td><td>Venu d’Italie (Pétrarque, XIVe s.), il s’impose en France au XVIe s. (Ronsard, du Bellay). 14 vers, souvent des alexandrins : 2 quatrains + 2 tercets ; rimes abba abba ccd eed. La chute : le dernier vers.</td></tr></table><p>Toutes ces références sont dans « Ma Bohème ». À toi de les retrouver dans la mission 3 !</p>`},
+  {tag:'J’applique · le sonnet',ask:'Observe la forme de « Ma Bohème » (en haut de la page).',items:[
+    C('« Ma Bohème » compte 14 vers : deux strophes de 4 vers, puis deux strophes de 3 vers. C’est donc…',['une ballade','un sonnet','une fable'],1),
+    C('Rimes des quatrains : crevées / idéal / féal / rêvées, puis trou / course / Ourse / frou-frou. Les deux quatrains ont-ils les mêmes rimes, comme dans un sonnet régulier ?',['Oui : Rimbaud respecte parfaitement la règle.','Non : Rimbaud prend des libertés avec le sonnet.'],1)],
+   hints:['Relis la ligne « Le sonnet » du « Je retiens » : 4 + 4 + 3 + 3 = ?','C’est un sonnet. Dans un sonnet régulier, les deux quatrains ont les mêmes rimes (abba abba) : est-ce le cas ici ?']}]},
+ {id:'p3',time:'environ 5 minutes',steps:[
+  {tag:'J’observe',ask:'Lis le poème deux fois, en haut de la page.',items:[
+    C('Qui parle dans ce poème ?',['un narrateur extérieur, qui raconte la vie d’un inconnu','le poète lui-même, à la 1re personne (« je », « mon », « mes »)'],1),
+    C('Ton impression d’ensemble : le ton du poème est plutôt…',['triste et désespéré','joyeux, plein de liberté et d’humour','solennel et sérieux'],1)],
+   hints:['Cherche les pronoms : « Je m’en allais », « Mon paletot »… Et les terminaisons des verbes : « allais », « avait », « écoutais ».','« je » = le poète ; -ais, -ait = imparfait. Le poète est pauvre, mais il rêve d’« amours splendides » et s’écrie « Oh ! là ! là ! » : est-ce triste ?']},
+  {tag:'Je relève · chasse aux indices',ask:'Clique sur les mots du poème qui ont un lien avec ce que tu as découvert.',items:[
+    T('Vers 3 : clique sur les deux mots venus de la mythologie et du Moyen Âge.',['J’allais','sous','le','ciel',',','Muse','!','et','j’étais','ton','féal',';'],[5,10]),
+    T('Vers 6 et 7 : clique sur le personnage de conte et sur la constellation.',['–','Petit-Poucet','rêveur',',','j’égrenais','dans','ma','course','Des','rimes','.','Mon','auberge','était','à','la','Grande-Ourse','.'],[1,16]),
+    T('Vers 6 et 7 : le Petit Poucet semait des cailloux. Clique sur ce que sème le poète.',['j’égrenais','dans','ma','course','Des','rimes','.'],[5]),
+    T('Vers 13 : clique sur l’instrument de musique.',['Comme','des','lyres',',','je','tirais','les','élastiques'],[2])],
+   hints:['Relis tes tableaux « Je retiens » : divinité, vassal, conte, constellation, instrument… Plusieurs réponses : clique sur tous les mots demandés.','v. 3 : la divinité et le vassal ; v. 6-7 : le héros de Perrault et les sept étoiles ; ce qu’il « égrène » : des… ; v. 13 : l’instrument d’Apollon.']},
+  {tag:'Je relève · ce qui fait sourire',ask:'Rimbaud mélange les grandes références avec des mots très ordinaires. Clique sur ces mots.',items:[
+    T('Vers 4 : juste après l’appel à la Muse, clique sur l’interjection familière (trois mots).',['Oh','!','là','!','là','!','que','d’amours','splendides','j’ai','rêvées','!'],[0,2,4]),
+    T('Vers 5 : clique sur les deux mots du quotidien qui n’ont « rien à faire » dans un sonnet noble.',['Mon','unique','culotte','avait','un','large','trou','.'],[2,6]),
+    T('Vers 13 et 14 : avec quoi le poète joue-t-il de ses « lyres » ? Clique sur l’objet.',['Comme','des','lyres',',','je','tirais','les','élastiques','De','mes','souliers','blessés'],[7])],
+   hints:['Une interjection est un petit cri : « Ah ! », « Oh ! »… Cherche des mots qu’on dit à la maison plutôt que dans un grand poème.','v. 4 : « Oh », « là », « là » ; v. 5 : un vêtement et ce qu’il a ; v. 13 : ce qui tient ses souliers.'],
+   retiens:`<h3>Je retiens</h3><table><tr><th>Dans le poème</th><th>Ce que j’ai découvert</th></tr><tr><td>« Muse ! » (v. 3)</td><td>La Muse : le poète invoque la divinité de l’inspiration.</td></tr><tr><td>« ton féal » (v. 3)</td><td>Le féal : il se présente comme le chevalier servant de la Muse.</td></tr><tr><td>« Petit-Poucet rêveur » ; « Des rimes » (v. 6-7)</td><td>Le Petit Poucet : il sème des rimes au lieu de cailloux.</td></tr><tr><td>« Mon auberge était à la Grande-Ourse » (v. 7)</td><td>La Grande-Ourse : il dort à la belle étoile.</td></tr><tr><td>« Comme des lyres » (v. 13)</td><td>La lyre : l’instrument des poètes… fait d’élastiques de souliers !</td></tr><tr><td>14 vers, 2 quatrains, 2 tercets</td><td>Le sonnet : un sonnet, mais les rimes des quatrains changent.</td></tr></table><p>À côté de ces références nobles : « Oh ! là ! là ! », « culotte », « trou », « élastiques ». Rimbaud s’amuse-t-il avec ses modèles ? Nous le vérifierons ensemble en classe.</p>`},
+  {tag:'J’applique · sérieux ou humour ?',ask:'Que fait Rimbaud de ces références ?',items:[
+    C('« j’égrenais dans ma course / Des rimes » (v. 6-7). Comme le Petit Poucet, le poète sème…',['des cailloux pour rentrer chez lui','des rimes : il compose des vers en marchant'],1),
+    C('« Muse ! » puis, au vers suivant, « Oh ! là ! là ! » : quel effet produit ce contraste ?',['un effet comique : le cri familier casse le ton noble de l’invocation','un effet tragique : le poète pleure'],0),
+    C('Rimbaud reprend-il ces références avec sérieux ?',['Oui : il imite fidèlement les grands poètes, sur un ton solennel.','Pas vraiment : il s’en amuse. Le chevalier de la Muse a une culotte trouée et sa lyre est faite d’élastiques de souliers.'],1)],
+   hints:['Relis le « Je retiens » juste au-dessus et pense aux mots qui t’ont fait sourire.','Le poète sème des rimes et dort sous les étoiles ; « Oh ! là ! là ! » après « Muse ! », c’est drôle ; une lyre en élastiques : il s’amuse avec ses modèles.'],
+   retiens:`<h3>Je retiens</h3><table><tr><th>Question</th><th>Ce que j’ai découvert</th></tr><tr><td>Le titre</td><td>Une vie libre, errante, pauvre et insouciante, que le poète fait sienne (« Ma ») ; « Fantaisie » annonce une œuvre d’imagination, légère, qui prend des libertés avec les règles.</td></tr><tr><td>Les références</td><td>« Muse », « féal », « Petit-Poucet », « Grande-Ourse », « lyres », « rimes », et la forme du sonnet.</td></tr><tr><td>Sérieux ?</td><td>Non : Rimbaud s’en amuse. « Oh ! là ! là ! », la culotte trouée, la lyre faite d’élastiques de souliers…</td></tr></table><p>Dernière étape : écris dans ton rapport, avec tes mots, le mot qui t’a fait sourire et ta question.</p>`}]}
+];
+const LOGO=document.querySelector('.plogos img').src;
+const COLORS=['var(--cyan)','var(--purple)','var(--plum)'];
+const MNAMES=['Les mots du titre et Rimbaud en 1870','Les modèles du poète','Chasse aux indices dans le poème'];
+const MSUB=['bohème, fantaisie, Rimbaud','romantiques, parnassiens, Muse, féal, sonnet','le poème'];
+const ICON_BULB='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f6c21c" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z"/><path fill="#14204a" d="M9 20h6v1.2a.8.8 0 0 1-.8.8H9.8a.8.8 0 0 1-.8-.8z"/></svg>';
+const ICON_BULB_BTN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#14204a" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z"/><path fill="#14204a" d="M9 20h6v1.2a.8.8 0 0 1-.8.8H9.8a.8.8 0 0 1-.8-.8z"/></svg>';
+const ICON_LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
+const ICON_BOOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zm16 0h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></svg>';
+const ALL=[];PARTS.forEach((p,pi)=>{p.n=pi;p.steps.forEach((s,i)=>{s.id=p.id+'-'+i;s.part=p;s.idx=i;ALL.push(s)})});
+const TOTAL=ALL.reduce((a,s)=>a+s.items.length,0);
+const KEY='fiche2as-ma-boheme-decouverte-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const S=id=>st[id]||(st[id]={sel:{},tries:0,hints:0,done:false,shown:false,first:0,right:0,msg:''});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const unlocked=s=>s.idx===0?true:S(s.part.steps[s.idx-1].id).done;
+const partDone=p=>p.steps.every(s=>S(s.id).done);
+const eqSet=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+function itemOk(it,v){if(it.k==='c')return v===it.a;return Array.isArray(v)&&eqSet(v,it.a)}
+function stepHTML(s){
+  const x=S(s.id),lock=!unlocked(s),dis=x.done||lock?'disabled':'';
+  let h=`${x.done&&!x.shown?'<div class="stamp pop">Bravo !</div>':''}<div class="pill">Étape ${s.idx+1} · ${s.tag}</div>`;
+  if(lock)return h+`<p class="ask">${s.ask}</p><div class="lk">${ICON_LOCK}Réussis l’étape précédente pour débloquer celle-ci.</div>`;
+  h+=`<p class="ask">${s.ask}</p>`;
+  if(s.mini&&!x.done)h+=`<div class="mini"><b>🔎 Mini-recherche (1 minute)</b> · Tu hésites ? Fais ta propre recherche : ${s.mini}</div>`;
+  if(x.done&&!x.open)return h+`<div class="doneline"><span>${x.shown?'Correction consultée':(x.tries===1?'Réussie du premier coup':'Réussie en '+x.tries+' essais')}${x.hints?' · '+x.hints+' coup'+(x.hints>1?'s':'')+' de pouce':''}</span><button type="button" class="link" data-open="${s.id}">Revoir mes réponses</button></div>`;
+  s.items.forEach((it,i)=>{const v=x.sel[i];
+    h+=`<div class="item"><div class="sent">${it.s}</div>`;
+    const list=it.k==='t'?it.toks:it.opts;
+    h+=`<div class="opts">${list.map((o,k)=>{const on=it.k==='c'?v===k:(v||[]).includes(k),good=it.k==='c'?k===it.a:it.a.includes(k);
+      let c=it.k==='t'?'tok':'opt';if(x.done&&good)c+=' ok';else if(x.checked&&on)c+=good?' ok':' ko';
+      return `<button type="button" class="${c}" data-s="${s.id}" data-i="${i}" data-v="${k}" aria-pressed="${on}" ${dis}>${esc(o)}</button>`}).join('')}</div>`;
+    h+='</div>'});
+  if(!x.done)h+=`<div class="row"><button class="btn" type="button" data-check="${s.id}" ${dis}>Vérifier</button><button class="btn help" type="button" data-hint="${s.id}" ${x.hints>=2?'disabled':''}>${ICON_BULB_BTN}${x.hints?'Encore un coup de pouce':'Coup de pouce'}</button>`;
+  if(!x.done&&x.tries>=3&&x.hints>=2)h+=`<button class="btn soft" type="button" data-show="${s.id}">Voir la correction</button>`;
+  if(!x.done)h+='</div>';
+  if(x.done)h+=`<button type="button" class="link" data-open="${s.id}">Replier</button>`;
+  if(!x.done&&x.tries>=2&&x.hints===0)h+='<p class="nudge">Tu bloques ? Clique sur « Coup de pouce ».</p>';
+  if(!x.done&&x.tries>=1&&x.tries<3&&x.hints>=2)h+=`<p class="nudge">La correction sera proposée après 3 essais (tu en es à ${x.tries}).</p>`;
+  for(let k=0;k<x.hints;k++)h+=`<div class="tip">${ICON_BULB}<span>${s.hints[k]}</span></div>`;
+  if(x.msg)h+=`<div class="fb ${x.done?'good':'bad'}" role="status">${esc(x.msg)}</div>`;
+  return h;
+}
+function cls(s){const x=S(s.id);return 'step'+(x.done?' done':'')+(unlocked(s)?'':' locked')+(!x.done&&unlocked(s)?' current':'')}
+function renderAll(){
+  document.getElementById('parts').innerHTML=PARTS.map(p=>`<section class="mission" aria-labelledby="${p.id}"><div class="mhead" style="--c:${COLORS[p.n]}"><div class="mnum">${p.n+1}</div><div><small>Mission ${p.n+1} · ${MSUB[p.n]} · ${p.time}</small><h2 id="${p.id}">${MNAMES[p.n]}</h2></div></div><div class="mbody" style="--c:${COLORS[p.n]}">${p.steps.map(s=>{const x=S(s.id);
+    return `<div class="${cls(s)}" id="${s.id}" style="--c:${COLORS[p.n]}">${stepHTML(s)}</div>${s.retiens&&x.done?`<div class="retiens">${s.retiens.replace('<h3>Je retiens</h3>','<h3>'+ICON_BOOK+'Je retiens</h3><div class="tw">').replace(/<p>/,'</div><p>')}</div>`:''}`}).join('')}${partDone(p)?`<p class="unlock pop">Mission ${p.n+1} accomplie : badge gagné !</p>`:''}</div></section>`).join('');
+  update();
+}
+function check(s){
+  const x=S(s.id);x.tries++;x.checked=true;let ok=0,miss=0;
+  s.items.forEach((it,i)=>{const v=x.sel[i];if(v===undefined||(Array.isArray(v)&&!v.length))miss++;else if(itemOk(it,v))ok++});
+  if(x.tries===1)x.first=ok;x.right=ok;
+  const wasPart=partDone(s.part);
+  if(ok===s.items.length){x.done=true;x.msg=s.retiens?'Bravo ! Lis bien le « Je retiens » ci-dessous : il te servira en classe.':(x.tries===1?'Parfait, du premier coup !':'Tout est juste !')}
+  else x.msg=`${ok} réponse${ok>1?'s':''} juste${ok>1?'s':''} sur ${s.items.length}.${miss?' Tu n’as pas tout complété.':''} Corrige ce qui est en rouge (et vérifie qu’il ne manque pas de mots) puis vérifie encore.`;
+  save();renderAll();
+  if(!x.done){const el=document.getElementById(s.id);el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+  else{confetti(partDone(s.part)&&!wasPart?160:50);const nx=ALL[ALL.indexOf(s)+1];if(nx)document.getElementById(nx.id)?.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+function showCorr(s){const x=S(s.id);x.done=true;x.shown=true;s.items.forEach((it,i)=>{x.sel[i]=it.k==='c'?it.a:it.a.slice()});x.msg='Voici la correction. Relis-la bien et note ta question pour le cours.';save();renderAll()}
+const g=id=>document.getElementById(id).value.trim();
+function update(){
+  let right=0,first=0,hints=0,shown=0;ALL.forEach(s=>{const x=S(s.id);if(!x.shown)right+=x.right||0;first+=x.first||0;hints+=x.hints;if(x.shown)shown++});
+  const done=ALL.filter(s=>S(s.id).done).length;
+  document.getElementById('barFill').style.width=(done/ALL.length*100)+'%';
+  document.getElementById('progTxt').textContent=`${done} / ${ALL.length} étapes`;
+  document.getElementById('starN').textContent=right;
+  const SHORT=['Le titre','Les modèles','Le poème'];
+  document.getElementById('map').innerHTML=PARTS.map(p=>{const d=p.steps.filter(s=>S(s.id).done).length,w=partDone(p);return `<div class="badge ${w?'won':''}"><div class="medal">${w?'★':p.n+1}</div><b>${SHORT[p.n]}</b><small>${w?'Badge gagné':d+' / '+p.steps.length}</small></div>`}).join('');
+  {const nm=g('nom'),cl=g('classe');
+   document.getElementById('pname').textContent=nm||'Ton nom ici';document.getElementById('pclass').textContent=cl?('Classe : '+cl):'2as Bac français';
+   const ini=nm.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');document.getElementById('avatar').textContent=ini||'?';}
+  const arc=document.getElementById('ringArc');arc.style.strokeDashoffset=314-314*right/TOTAL;
+  document.getElementById('ringTxt').textContent=`${right}/${TOTAL}`;
+  const badges=PARTS.filter(partDone).length;
+  {const seal=document.getElementById('seal'),ok=badges===3;
+   const html=ok?`<div class="ink"><img src="${LOGO}" alt="Sceau du Collège Mariste Champville"></div><span class="ribbon">Enquête validée<br>Collège Champville</span>`:`<div class="wait">Termine les 3 missions pour obtenir le sceau du collège</div>`;
+   if(seal.dataset.ok!==String(ok)){seal.innerHTML=html;seal.dataset.ok=String(ok);
+     if(ok&&!st._seal){st._seal=1;save();seal.classList.remove('stampin');void seal.offsetWidth;seal.classList.add('stampin');setTimeout(()=>confetti(220),450);setTimeout(()=>seal.scrollIntoView({behavior:'smooth',block:'center'}),900)}}}
+  document.getElementById('scoreTxt').textContent=`${badges} badge${badges>1?'s':''} sur 3 · ${first} réponses justes du premier coup · ${hints} coup${hints>1?'s':''} de pouce`;
+  const lines=PARTS.map(p=>{const ss=p.steps.map(s=>S(s.id)),d=ss.filter(x=>x.done&&!x.shown).length,h=ss.reduce((a,x)=>a+x.hints,0),c=ss.filter(x=>x.shown).length;
+    return `Mission ${p.n+1} – ${MNAMES[p.n]} : ${d}/${p.steps.length} étapes réussies, ${h} coup(s) de pouce${c?`, ${c} correction(s) vue(s)`:''}`});
+  const ul=document.getElementById('bilanList');ul.innerHTML='<ul>'+lines.map(()=>'<li></li>').join('')+'</ul>';ul.querySelectorAll('li').forEach((li,i)=>li.textContent=lines[i]);
+  document.getElementById('bilanTxt').value=`Rapport d’enquête – « Ma Bohème », Rimbaud (travail de découverte, classe inversée)\nFiche préparée par ${TEACHER}\nÉlève : ${g('nom')||'(nom à compléter)'} – ${g('classe')||'(classe à compléter)'} – ${new Date().toLocaleDateString('fr-FR')}\nScore : ${right} / ${TOTAL} (justes du premier coup : ${first} / ${TOTAL})\nBadges : ${badges} / 3 – Enquête validée : ${badges===3?'oui':'pas encore'}\nCoups de pouce utilisés : ${hints}${shown?` – corrections vues : ${shown}`:''}\n${lines.join('\n')}\nLe mot qui m’a fait sourire : ${g('sourire')||'(à compléter)'}\nMa question : ${g('maq')||'(aucune)'}`;
+}
+const fx=document.getElementById('fx'),ctx=fx.getContext('2d');let parts=[],raf=0;
+function confetti(n){
+  if(!ctx||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  fx.width=innerWidth;fx.height=innerHeight;const cols=['#1ba1db','#5b2a86','#9b2f6e','#f6c21c','#0f8a4c'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.4,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:Math.random()*6+4,c:cols[i%5],a:Math.random()*6,life:90+Math.random()*40});
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){ctx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life-->0);
+  parts.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);ctx.restore()});
+  raf=parts.length?requestAnimationFrame(tick):0;if(!raf)ctx.clearRect(0,0,fx.width,fx.height)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v!==undefined){const s=ALL.find(z=>z.id===b.dataset.s),x=S(s.id),i=+b.dataset.i,it=s.items[i],k=+b.dataset.v;
+    if(it.k==='c')x.sel[i]=k;else{const a=x.sel[i]||[];x.sel[i]=a.includes(k)?a.filter(z=>z!==k):a.concat(k)}
+    x.checked=false;x.msg='';save();document.getElementById(s.id).innerHTML=stepHTML(s)}
+  else if(b.dataset.check)check(ALL.find(z=>z.id===b.dataset.check));
+  else if(b.dataset.hint){const s=ALL.find(z=>z.id===b.dataset.hint),x=S(s.id);if(x.hints<2){x.hints++;save();document.getElementById(s.id).innerHTML=stepHTML(s);update()}}
+  else if(b.dataset.open){const s=ALL.find(z=>z.id===b.dataset.open),x=S(s.id);x.open=!x.open;save();document.getElementById(s.id).innerHTML=stepHTML(s)}
+  else if(b.dataset.show)showCorr(ALL.find(z=>z.id===b.dataset.show));
+  else if(b.id==='reset'){if(b.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}else{b.dataset.sure=1;b.textContent='Clique encore pour tout effacer';setTimeout(()=>{delete b.dataset.sure;b.textContent='Recommencer à zéro'},4000)}}
+  else if(b.id==='copy'){update();const ta=document.getElementById('bilanTxt'),msg=document.getElementById('copyMsg');
+    const fb=()=>{ta.removeAttribute('readonly');ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(e){}let done=false;try{done=document.execCommand('copy')}catch(e){}ta.setAttribute('readonly','');msg.textContent=done?'Rapport copié ! Colle-le dans ton devoir Teams.':'Le rapport est sélectionné : fais Ctrl + C (ordinateur) ou un appui long puis « Copier » (téléphone).'};
+    try{navigator.clipboard.writeText(ta.value).then(()=>{msg.textContent='Rapport copié ! Colle-le dans ton devoir Teams.'},fb)}catch(err){fb()}}
+});
+const FIELDS=['nom','classe','sourire','maq'];
+const onField=e=>{const t=e.target;if(FIELDS.includes(t.id)){st._f=st._f||{};st._f[t.id]=t.value;save();update()}};
+document.addEventListener('input',onField);document.addEventListener('change',onField);
+if(st._f)FIELDS.forEach(id=>{if(st._f[id])document.getElementById(id).value=st._f[id]});
+renderAll();
+}
+</script>
+</body>
+</html>
