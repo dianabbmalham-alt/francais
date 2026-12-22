@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyeux Noël, Shadi !</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #123a5a 0%, #0b1f33 60%, #07131f 100%);
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex; align-items: center; justify-content: center;
+    overflow-x: hidden;
+  }
+  .carte {
+    text-align: center;
+    padding: 24px 20px 32px;
+    max-width: 520px; width: 100%;
+    position: relative; z-index: 2;
+  }
+  svg.sapin { width: min(78vw, 340px); height: auto; display: block; margin: 0 auto; }
+  h1 {
+    font-size: clamp(2.2rem, 9vw, 3.4rem);
+    margin: 18px 0 6px;
+    color: #ffd76a;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(255, 215, 106, .35);
+  }
+  .nom { font-size: clamp(1.6rem, 7vw, 2.2rem); margin: 0 0 18px; font-style: italic; }
+  .message { font-size: clamp(1.05rem, 4.5vw, 1.25rem); line-height: 1.6; margin: 0 auto 22px; max-width: 420px; }
+  .signature { font-size: clamp(1.1rem, 4.8vw, 1.3rem); color: #ffd76a; margin: 0; }
+  .lumiere { animation: briller 1.6s ease-in-out infinite alternate; }
+  .l2 { animation-delay: .4s; } .l3 { animation-delay: .8s; } .l4 { animation-delay: 1.2s; }
+  @keyframes briller { from { opacity: .35; } to { opacity: 1; } }
+  .etoile { transform-origin: 150px 32px; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  .flocon {
+    position: fixed; top: -10px; color: #fff; opacity: .8; z-index: 1;
+    animation: tomber linear infinite; pointer-events: none; user-select: none;
+  }
+  @keyframes tomber { to { transform: translateY(110vh) rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .lumiere, .etoile, .flocon { animation: none; }
+    .flocon { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="carte">
+  <svg class="sapin" viewBox="0 0 300 360" role="img" aria-label="Un sapin de Noël décoré avec une étoile">
+    <!-- étoile -->
+    <polygon class="etoile" fill="#ffd76a" points="150,8 157,26 177,27 161,39 167,58 150,47 133,58 139,39 123,27 143,26"/>
+    <!-- feuillage en trois étages -->
+    <polygon fill="#1f7a3a" points="150,48 205,130 95,130"/>
+    <polygon fill="#1b6e34" points="150,95 230,210 70,210"/>
+    <polygon fill="#175f2d" points="150,160 260,300 40,300"/>
+    <!-- guirlandes -->
+    <path d="M110 122 Q150 140 192 118" stroke="#ffd76a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M88 198 Q150 225 214 190" stroke="#ffd76a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M60 285 Q150 318 242 278" stroke="#ffd76a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- boules -->
+    <circle class="lumiere" cx="125" cy="112" r="7" fill="#e63946"/>
+    <circle class="lumiere l2" cx="172" cy="104" r="7" fill="#4cc9f0"/>
+    <circle class="lumiere l3" cx="105" cy="182" r="8" fill="#ffd76a"/>
+    <circle class="lumiere l4" cx="150" cy="168" r="8" fill="#e63946"/>
+    <circle class="lumiere" cx="196" cy="178" r="8" fill="#f72585"/>
+    <circle class="lumiere l2" cx="85" cy="268" r="9" fill="#4cc9f0"/>
+    <circle class="lumiere l3" cx="130" cy="250" r="9" fill="#e63946"/>
+    <circle class="lumiere l4" cx="178" cy="258" r="9" fill="#ffd76a"/>
+    <circle class="lumiere" cx="222" cy="262" r="9" fill="#f72585"/>
+    <circle class="lumiere l3" cx="150" cy="215" r="7" fill="#4cc9f0"/>
+    <!-- tronc -->
+    <rect x="130" y="300" width="40" height="38" rx="4" fill="#7a4a24"/>
+    <!-- cadeaux -->
+    <rect x="62" y="318" width="44" height="34" rx="3" fill="#e63946"/>
+    <rect x="80" y="318" width="8" height="34" fill="#ffd76a"/>
+    <rect x="194" y="312" width="50" height="40" rx="3" fill="#4cc9f0"/>
+    <rect x="215" y="312" width="8" height="40" fill="#fff"/>
+  </svg>
+
+  <h1>Joyeux Noël</h1>
+  <p class="nom">Shadi !</p>
+  <p class="message">
+    Je te souhaite un très joyeux Noël, plein de joie, de chaleur et de beaux moments
+    avec ceux que tu aimes, et une belle et heureuse année à venir.
+  </p>
+  <p class="signature">Avec toute mon affection,<br>Diana</p>
+</main>
+
+<script>
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var n = 28;
+    for (var i = 0; i < n; i++) {
+      var f = document.createElement('span');
+      f.className = 'flocon';
+      f.textContent = '❄';
+      f.style.left = (Math.random() * 100) + 'vw';
+      f.style.fontSize = (10 + Math.random() * 14) + 'px';
+      f.style.animationDuration = (7 + Math.random() * 8) + 's';
+      f.style.animationDelay = (-Math.random() * 15) + 's';
+      document.body.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>
